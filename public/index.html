@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turn a photo into a living ASCII portrait."><title>ASCII Observatory</title><link rel="stylesheet" href="/studio.css"></head>
+<body><main>
+<header><div class="brand"><span class="mark" aria-hidden="true">✳</span> ASCII OBSERVATORY</div><a href="#controls">Controls</a></header>
+<div class="workspace">
+<section class="display" id="drop" aria-label="Portrait preview"><canvas id="portrait" role="img" aria-label="Animated ASCII rendering"></canvas><div class="screen-top"><span>LIVE CANVAS</span><span id="dimensions"></span></div><div class="screen-bottom"><span id="filename">NASA sample portrait</span><span>ASCII / 2D</span></div></section>
+<aside id="controls"><h1>Living ASCII</h1><p class="intro">Turn a photo into a portrait made of moving type.</p>
+<div class="actions"><label class="primary" for="file">Choose image</label><input class="visually-hidden" type="file" id="file" accept="image/jpeg,image/png,image/webp"><button id="demo">Load sample</button></div>
+<p class="hint">JPEG, PNG, or WebP • up to 20 MB</p>
+<div class="knobs">
+<label for="palette">Palette</label><select id="palette"><option value="silver">Moonlight</option><option value="amber">Sunflower</option><option value="lilac">Lily</option><option value="original">Photo color</option></select>
+<label for="density">Detail <output id="densityValue" for="density">176</output></label><input id="density" type="range" min="80" max="232" value="176">
+<label for="contrast">Contrast <output id="contrastValue" for="contrast">1.20</output></label><input id="contrast" type="range" min="0.7" max="1.8" step="0.05" value="1.2">
+<label class="switch"><input id="motion" type="checkbox" checked> Animate portrait</label>
+</div>
+<button id="auto" class="ai" disabled>✧ &nbsp; Groq Auto Style</button><p class="hint">Auto Style sends a compressed preview to Groq. Basic conversion stays on your device.</p>
+<div class="actions exports"><button id="replay" disabled>Replay</button><button id="export" disabled>Save PNG</button><button id="copy" disabled>Copy ASCII</button></div>
+<p id="status" class="status" role="status" aria-live="polite">Loading sample…</p></aside></div>
+<footer><a href="https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut">Sample photo by NASA</a></footer>
+</main><script type="module" src="/studio.js"></script></body></html>

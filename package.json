@@ -1,0 +1,1 @@
+{"name":"ascii-observatory","private":true,"type":"module","engines":{"node":"22.x"},"scripts":{"dev":"node dev.mjs","test":"node --test","build":"node --check public/studio.js && node --check public/renderer.js && node --check public/vision.js && node --check api/analyze.js"}}
